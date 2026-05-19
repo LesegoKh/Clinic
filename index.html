@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Modern private GP clinic website demo with WhatsApp booking, clinic services, doctor profile, opening hours and location." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <title>Woodstock Family Medical Centre</title>
+  <style>
+    :root {
+      --bg: #f6fafb;
+      --surface: #ffffff;
+      --surface-soft: #eef7f8;
+      --primary: #0f766e;
+      --primary-dark: #0b5f59;
+      --primary-light: #d9f4f1;
+      --text: #102027;
+      --muted: #5d6f76;
+      --border: #d8e6e8;
+      --warning: #f59e0b;
+      --shadow: 0 20px 60px rgba(15, 118, 110, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .top-strip {
+      background: #0b3d3a;
+      color: #eafffb;
+      font-size: 0.9rem;
+      padding: 0.55rem 0;
+    }
+
+    .top-strip .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #22c5b7);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 1.35rem;
+      box-shadow: 0 10px 28px rgba(15, 118, 110, 0.25);
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 0.9rem 1.35rem;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 14px 30px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 14px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      padding: 5rem 0 3rem;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto auto;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(34, 197, 183, 0.23), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 6vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.07em;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 620px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      max-width: 620px;
+    }
+
+    .trust-pill {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 0.9rem;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 25px rgba(16, 32, 39, 0.04);
+    }
+
+    .trust-pill strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+
+    .trust-pill span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .hero-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    .doctor-photo {
+      min-height: 420px;
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(15,118,110,0.02), rgba(15,118,110,0.14)),
+        url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=900&q=80') center/cover;
+    }
+
+    .floating-info {
+      position: absolute;
+      left: 2rem;
+      right: 2rem;
+      bottom: 2rem;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.2rem;
+      box-shadow: 0 20px 45px rgba(16, 32, 39, 0.12);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.13);
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.055em;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: 0 12px 35px rgba(16, 32, 39, 0.05);
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.03em;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .profile-card {
+      background: #0b3d3a;
+      color: white;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-img {
+      height: 360px;
+      background: url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80') center/cover;
+    }
+
+    .profile-content {
+      padding: 1.5rem;
+    }
+
+    .profile-content span {
+      color: #b8f1eb;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 1.4rem;
+    }
+
+    .about-list div {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      color: var(--muted);
+    }
+
+    .about-list strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+
+    .booking-panel {
+      background: linear-gradient(135deg, #0f766e, #0b3d3a);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .booking-panel p {
+      color: #d6fffb;
+      margin: 0.8rem 0 1.2rem;
+    }
+
+    .booking-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      padding: 1.2rem;
+    }
+
+    .booking-box label {
+      display: block;
+      color: #eafffb;
+      font-size: 0.86rem;
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+    }
+
+    .booking-box input,
+    .booking-box select,
+    .booking-box textarea {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin-bottom: 0.8rem;
+      font: inherit;
+      outline: none;
+    }
+
+    .booking-box textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .hours-location {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .hours-list {
+      list-style: none;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+      color: var(--muted);
+    }
+
+    .hours-list strong {
+      color: var(--text);
+    }
+
+    .map-card {
+      min-height: 340px;
+      background: linear-gradient(135deg, #dff5f2, #ffffff);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .map-card .pin {
+      font-size: 3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .testimonials {
+      background: var(--surface-soft);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .quote {
+      font-size: 1.6rem;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      background: #0b3d3a;
+      color: #d6fffb;
+      padding: 2rem 0;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #22c55e;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      box-shadow: 0 15px 35px rgba(34, 197, 94, 0.35);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      nav {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        display: none;
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.2rem 4%;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .desktop-cta {
+        display: none;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .booking-panel,
+      .hours-location {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-strip {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .trust-row,
+      .services-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .doctor-photo {
+        min-height: 360px;
+      }
+
+      .floating-info {
+        left: 1.3rem;
+        right: 1.3rem;
+        bottom: 1.3rem;
+      }
+
+      section {
+        padding: 3.2rem 0;
+      }
+
+      .booking-panel {
+        padding: 1.3rem;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container">
+      <span>📍 Woodstock, Cape Town</span>
+      <span>Mon–Fri: 08:00–17:00 · Sat: 09:00–13:00</span>
+      <span>☎ 021 000 0000</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home" aria-label="Woodstock Family Medical Centre home">
+        <span class="logo-mark">+</span>
+        <span>Woodstock<br />Family Medical</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+
+      <nav id="navMenu" aria-label="Main navigation">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#doctor">Doctor</a></li>
+          <li><a href="#booking">Book</a></li>
+          <li><a href="#hours">Hours</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-primary desktop-cta" href="https://wa.me/27000000000?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book via WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Trusted private GP care in Cape Town</div>
+          <h1>Modern healthcare, made simple for your family.</h1>
+          <p>
+            Compassionate general medical care, preventative checkups and chronic treatment support from a professional private clinic in Woodstock, Cape Town.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/27000000000?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book Appointment</a>
+            <a class="btn btn-secondary" href="tel:+27210000000">Call Reception</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-pill">
+              <strong>Same-week</strong>
+              <span>appointments available</span>
+            </div>
+            <div class="trust-pill">
+              <strong>Private GP</strong>
+              <span>family-focused care</span>
+            </div>
+            <div class="trust-pill">
+              <strong>Easy access</strong>
+              <span>WhatsApp bookings</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <div class="doctor-photo" role="img" aria-label="Friendly doctor in a modern clinic"></div>
+          <div class="floating-info">
+            <div class="status"><span class="dot"></span> Open today</div>
+            <h3>Need to see a doctor?</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.95rem;">Send a WhatsApp booking request and our reception team will confirm availability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Primary care services for everyday health needs.</h2>
+          <p>Clear, professional medical support for individuals, families and working professionals.</p>
+        </div>
+        <div class="services-grid">
+          <article class="card reveal">
+            <div class="icon">🩺</div>
+            <h3>GP Consultations</h3>
+            <p>General illness, infections, pain, medical advice, prescriptions and referrals where needed.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon">❤️</div>
+            <h3>Chronic Care</h3>
+            <p>Ongoing support for hypertension, diabetes, asthma and other long-term conditions.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon">🧪</div>
+            <h3>Checkups & Screening</h3>
+            <p>Preventative health checks, blood pressure checks, wellness reviews and routine screening.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon">💉</div>
+            <h3>Vaccinations</h3>
+            <p>Routine vaccines and seasonal health support for adults and families.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon">👨‍👩‍👧</div>
+            <h3>Family Medicine</h3>
+            <p>Patient-centred care for children, adults and older family members in one convenient clinic.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon">📄</div>
+            <h3>Medical Certificates</h3>
+            <p>Professional assessment and documentation where medically appropriate.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctor">
+      <div class="container about-grid">
+        <div class="profile-card reveal">
+          <div class="profile-img" role="img" aria-label="Doctor profile photo"></div>
+          <div class="profile-content">
+            <h3>Dr. A. Mbeki</h3>
+            <span>General Practitioner</span>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="section-head" style="margin-bottom:0;">
+            <h2>Professional care with a calm, patient-first approach.</h2>
+            <p>
+              Our clinic focuses on practical, respectful and easy-to-understand healthcare. Patients are treated with privacy, professionalism and clear communication from booking to consultation.
+            </p>
+          </div>
+          <div class="about-list">
+            <div><strong>Patient-first communication</strong>Clear explanations and practical next steps.</div>
+            <div><strong>Convenient bookings</strong>Request an appointment through WhatsApp or call reception directly.</div>
+            <div><strong>Local and accessible</strong>Based in Woodstock with easy access from Salt River, Observatory and Cape Town CBD.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container">
+        <div class="booking-panel reveal">
+          <div>
+            <h2 style="font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;letter-spacing:-0.055em;">Request an appointment in under a minute.</h2>
+            <p>Use the form to prepare your message, then send it directly to reception via WhatsApp. No login required.</p>
+            <a class="btn btn-secondary" href="tel:+27210000000">Prefer calling? Tap to call</a>
+          </div>
+          <form class="booking-box" id="bookingForm">
+            <label for="name">Full name</label>
+            <input id="name" type="text" placeholder="Your name" required />
+
+            <label for="service">Reason for visit</label>
+            <select id="service" required>
+              <option value="GP consultation">GP consultation</option>
+              <option value="Chronic medication review">Chronic medication review</option>
+              <option value="Health checkup">Health checkup</option>
+              <option value="Vaccination enquiry">Vaccination enquiry</option>
+              <option value="Other medical enquiry">Other medical enquiry</option>
+            </select>
+
+            <label for="date">Preferred date</label>
+            <input id="date" type="date" required />
+
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Briefly describe your request"></textarea>
+
+            <button class="btn btn-primary" type="submit" style="width:100%;background:white;color:var(--primary);box-shadow:none;">Send WhatsApp Request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <div class="container hours-location">
+        <div class="card reveal">
+          <div class="section-head" style="margin-bottom:1.4rem;">
+            <h2>Opening hours</h2>
+            <p>Contact reception for urgent availability and appointment confirmation.</p>
+          </div>
+          <ul class="hours-list">
+            <li><strong>Monday</strong><span>08:00–17:00</span></li>
+            <li><strong>Tuesday</strong><span>08:00–17:00</span></li>
+            <li><strong>Wednesday</strong><span>08:00–17:00</span></li>
+            <li><strong>Thursday</strong><span>08:00–17:00</span></li>
+            <li><strong>Friday</strong><span>08:00–16:00</span></li>
+            <li><strong>Saturday</strong><span>09:00–13:00</span></li>
+            <li><strong>Sunday</strong><span>Closed</span></li>
+          </ul>
+        </div>
+        <div class="map-card reveal" id="contact">
+          <div>
+            <div class="pin">📍</div>
+            <h3>Woodstock, Cape Town</h3>
+            <p style="color:var(--muted);margin:0.5rem 0 1rem;">123 Victoria Road, Woodstock, Cape Town, 7925</p>
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Woodstock%20Cape%20Town" target="_blank" rel="noopener">Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Built to feel trustworthy before the patient even arrives.</h2>
+          <p>For a real clinic, replace these with verified patient feedback or remove this section until reviews are available.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="card reveal">
+            <div class="quote">“</div>
+            <p>Professional, calm and clear communication from booking to consultation.</p>
+          </article>
+          <article class="card reveal">
+            <div class="quote">“</div>
+            <p>The WhatsApp booking made it easy to request an appointment quickly.</p>
+          </article>
+          <article class="card reveal">
+            <div class="quote">“</div>
+            <p>Clean clinic experience with practical medical advice and follow-up guidance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Woodstock Family Medical Centre</strong>
+        <p style="margin-top:0.3rem;">Private GP care in Woodstock, Cape Town.</p>
+      </div>
+      <div>
+        <a href="tel:+27210000000">021 000 0000</a> · <a href="mailto:reception@exampleclinic.co.za">reception@exampleclinic.co.za</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/27000000000?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener" aria-label="Book on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    menuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+      menuBtn.textContent = navMenu.classList.contains('open') ? '×' : '☰';
+    });
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    const bookingForm = document.getElementById('bookingForm');
+    bookingForm.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('date').value;
+      const message = document.getElementById('message').value.trim();
+
+      const whatsappNumber = '27000000000';
+      const text = `Hi, I'd like to book an appointment.%0A%0AName: ${encodeURIComponent(name)}%0AReason: ${encodeURIComponent(service)}%0APreferred date: ${encodeURIComponent(date)}%0AMessage: ${encodeURIComponent(message || 'N/A')}`;
+
+      window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank', 'noopener');
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
